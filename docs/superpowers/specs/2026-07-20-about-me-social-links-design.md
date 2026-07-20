@@ -15,20 +15,28 @@ Membuat tampilan tautan sosial media yang rapi, profesional, dan menyatu dengan 
   - **Responsivitas**: Rata tengah (center-aligned) pada perangkat mobile/tablet, dan rata kiri (left-aligned) pada layar desktop (lg), agar sejalan dengan tata letak tombol aksi di atasnya.
 
 ## Rincian Implementasi
-1. **Target File**: `src/components/sections/About.astro`
+1. **Target File**: 
+   - `src/components/sections/About.astro`
+   - `src/components/layout/Footer.astro`
+   - `src/components/icons/InstagramIcon.astro` (Baru)
+   - `src/components/icons/LinkedInIcon.astro` (Baru)
+   - `src/components/icons/GithubIcon.astro` (Baru)
 2. **Komponen yang Digunakan**: Menggunakan kembali (reuse) komponen `IconButton` dari `src/components/ui/IconButton.astro`.
-3. **Data Sosial Media**:
-   - URL dan ikon SVG untuk Instagram, LinkedIn, dan GitHub akan diambil dari file `src/components/layout/Footer.astro` untuk memastikan konsistensi ikon di seluruh situs.
+3. **Pemisahan Ikon (Refactoring)**:
+   - Mengekstrak kode SVG sebaris (inline) untuk Instagram, LinkedIn, dan GitHub menjadi komponen terpisah di folder `src/components/icons/`.
+   - Menggunakan komponen ikon baru ini baik di `About.astro` maupun di `Footer.astro` agar lebih rapi dan konsisten (prinsip DRY).
 4. **Struktur HTML/Astro Baru**:
-   Menambahkan struktur kode berikut setelah container `div` dari tombol aksi:
+   Menambahkan struktur kode berikut setelah container `div` dari tombol aksi di `About.astro` dengan penyesuaian jarak (menghilangkan `gap-4` dan menambahkan `mr-2` pada label):
    ```astro
-   <div class="mt-6 flex items-center justify-center gap-4 lg:justify-start">
-     <span class="text-sm font-semibold text-slate-500">Connect with me:</span>
-     <!-- IconButton untuk Instagram, LinkedIn, GitHub di sini -->
+   <div class="mt-6 flex items-center justify-center lg:justify-start">
+     <span class="mr-2 text-sm font-semibold text-slate-500">Connect with me:</span>
+     <IconButton href="https://instagram.com/hisyamsz_/" title="Instagram">
+       <InstagramIcon />
+     </IconButton>
+     <!-- IconButton untuk LinkedIn dan GitHub di sini -->
    </div>
    ```
-5. **Import Statement**: Menambahkan `import IconButton from '../ui/IconButton.astro';` di bagian frontmatter (atas) dari `About.astro`.
+5. **Import Statement**: Menambahkan import untuk `IconButton` dan ketiga ikon SVG komponen tersebut di bagian frontmatter (atas) dari `About.astro` dan `Footer.astro`.
 
 ## Batasan (Constraints)
-- Tidak perlu menambahkan data/file konfigurasi baru, cukup hardcode URL dan SVG di dalam `About.astro` sama seperti pada `Footer.astro`.
-- Tidak ada instalasi dependency baru, cukup menggunakan TailwindCSS yang sudah tersedia.
+- Tidak ada instalasi dependency baru, cukup menggunakan TailwindCSS yang sudah tersedia serta membuat komponen SVG internal.
