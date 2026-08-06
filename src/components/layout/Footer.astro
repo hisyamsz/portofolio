@@ -3,6 +3,13 @@ import IconButton from '../ui/IconButton.astro';
 import InstagramIcon from '../icons/InstagramIcon.astro';
 import LinkedInIcon from '../icons/LinkedInIcon.astro';
 import GithubIcon from '../icons/GithubIcon.astro';
+import TwitterIcon from '../icons/TwitterIcon.astro';
+import WhatsAppIcon from '../icons/WhatsAppIcon.astro';
+
+const shareUrl = encodeURIComponent('https://hisyamsantoso.my.id');
+const shareText = encodeURIComponent(
+  "Check out Hisyam Santoso's Web Developer Portfolio!"
+);
 ---
 
 <footer class="bg-dark pt-24 pb-12">
@@ -101,20 +108,32 @@ import GithubIcon from '../icons/GithubIcon.astro';
       </div>
     </div>
     <div class="w-full border-t border-slate-800 pt-10">
-      <div class="mb-8 flex items-center justify-center px-4">
-        <IconButton href="https://instagram.com/hisyamsz_/" title="Instagram">
-          <InstagramIcon />
-        </IconButton>
-        <IconButton
-          href="https://www.linkedin.com/in/hisyam-santoso-92a747279/"
-          title="LinkedIn"
+      <div class="mb-8 flex items-center justify-center gap-2 px-4">
+        <span class="inline-block text-sm font-semibold text-slate-400"
+          >Share to:</span
         >
-          <LinkedInIcon />
-        </IconButton>
-        <IconButton href="https://github.com/hisyamsz" title="GitHub">
-          <GithubIcon />
-        </IconButton>
+        <div class="flex items-center">
+          <IconButton
+            href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
+            title="Share on LinkedIn"
+          >
+            <LinkedInIcon />
+          </IconButton>
+          <IconButton
+            href={`https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`}
+            title="Share on Twitter"
+          >
+            <TwitterIcon />
+          </IconButton>
+          <IconButton
+            href={`https://api.whatsapp.com/send?text=${shareText}%20${shareUrl}`}
+            title="Share on WhatsApp"
+          >
+            <WhatsAppIcon />
+          </IconButton>
+        </div>
       </div>
+
       <p class="mb-2 text-center text-sm font-medium text-slate-300">
         Made with ❤️ by <a
           href="https://instagram.com/hisyamsz_/"
