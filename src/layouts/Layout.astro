@@ -6,37 +6,77 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
 }
 
 const {
   title = 'Hisyam Santoso',
-  description = 'Portofolio Web Developer Hisyam Santoso - Mahasiswa Teknik Informatika yang berfokus pada web development, frontend engineering, backend development, dan desain interaktif.',
+  description = "Hisyam Santoso's Web Developer Portfolio - Computer Science & Informatics student specializing in web development, frontend engineering, backend development, and interactive digital solutions.",
+  image = '/img/hisyamsz.png',
 } = Astro.props;
 
-const siteUrl = Astro.site?.toString() || 'https://hisyamsantoso.my.id';
+const siteUrl =
+  Astro.site?.toString().replace(/\/$/, '') || 'https://hisyamsantoso.my.id';
 const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
+const imageURL = new URL(image, siteUrl).href;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Hisyam Santoso',
+  url: siteUrl,
+  image: imageURL,
+  jobTitle: 'Web Developer',
+  description: description,
+  sameAs: [
+    'https://github.com/hisyamsz',
+    'https://www.linkedin.com/in/hisyam-santoso-92a747279/',
+    'https://instagram.com/hisyamsz_/',
+  ],
+};
 ---
 
 <!doctype html>
-<html lang="id" class="scroll-smooth">
+<html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalURL} />
     <meta
       name="keywords"
-      content="Hisyam Santoso, Web Developer, Frontend Engineer, Backend Developer, Portofolio IT, Teknik Informatika, LibraFlow LMS"
+      content="Hisyam Santoso, Web Developer, Frontend Engineer, Backend Developer, Software Engineer, Portfolio, Computer Science, LibraFlow LMS"
     />
     <meta name="author" content="Hisyam Santoso" />
 
-    <!-- Open Graph -->
+    <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/img/icon.png" />
-    <link rel="icon" href="/img/icon.png" />
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:image:alt" content="Hisyam Santoso" />
+    <meta property="og:site_name" content="Hisyam Santoso Portfolio" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
+    <meta name="twitter:image:alt" content="Hisyam Santoso" />
+
+    <link rel="icon" href="/img/hisyamsz.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/img/hisyamsz.png" />
+
+    <!-- Schema.org JSON-LD Structured Data for Google Search -->
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(personSchema)}
+    />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,8 +85,6 @@ const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
       rel="stylesheet"
     />
-
-    <title>{title}</title>
   </head>
   <body
     class="selection:bg-primary bg-slate-50 antialiased selection:text-white"
