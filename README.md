@@ -96,7 +96,7 @@ pnpm preview
 ## 📬 Contact
 
 - **Email** — hisyam.s901@gmail.com
-- **LinkedIn** — [Hisyam Santoso](https://www.linkedin.com/in/hisyam-santoso-92a747279/)
+- **LinkedIn** — [Hisyam Santoso](https://www.linkedin.com/in/hisyam-santoso)
 - **GitHub** — [@hisyamsz](https://github.com/hisyamsz)
 - **Instagram** — [@hisyamsz\_](https://instagram.com/hisyamsz_/)
 
