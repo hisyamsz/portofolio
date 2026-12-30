@@ -7,9 +7,11 @@ const initialStudy = CASE_STUDIES[0];
 <section id="home" class="hero-canvas hero-band">
   <div class="page-shell px-4 sm:px-6 lg:px-0">
     <!-- Upper Identity Band -->
-    <div class="flex flex-col items-start gap-[24px] md:flex-row md:items-start lg:gap-[2.1vw]">
+    <div
+      class="flex flex-col items-start gap-6 md:flex-row md:items-start lg:gap-[2.1vw]"
+    >
       <figure
-        class="hero-portrait-frame m-0 shrink-0 overflow-hidden rounded-[12px] bg-[#e8ebf1]"
+        class="hero-portrait-frame bg-plate m-0 shrink-0 overflow-hidden rounded-xl"
       >
         <img
           src="/assets/plates/hero-portrait.png"
@@ -18,29 +20,32 @@ const initialStudy = CASE_STUDIES[0];
           height="900"
           loading="eager"
           decoding="async"
-          class="h-full w-full object-cover object-center"
+          class="size-full object-cover object-center"
         />
       </figure>
 
       <div class="hero-copy-col flex-1">
         <h1
-          class="hero-title mb-[12px] font-bold tracking-[-0.02em] text-[#111629] lg:mb-[1.1vw]"
+          class="hero-title text-ink mb-3 font-bold tracking-[-0.02em] lg:mb-[1.1vw]"
         >
           Web products built for<br class="hidden sm:inline" /> teams that ship
         </h1>
 
-        <p class="hero-sub mb-[8px] max-w-[500px] font-normal tracking-[-0.01em] text-[#525965]">
-          I build production web apps and own features across the frontend and backend.
+        <p
+          class="hero-sub text-ink-muted mb-2 max-w-125 font-normal tracking-[-0.01em]"
+        >
+          I build production web apps and own features across the frontend and
+          backend.
         </p>
 
-        <p class="mb-[20px] text-[13px] font-medium text-[#525965] lg:mb-[1.55vw]">
+        <p class="text-ink-muted mb-5 text-[13px] font-medium lg:mb-[1.55vw]">
           {SITE_META.role}, {SITE_META.location} ({SITE_META.timezone})
         </p>
 
-        <div class="flex flex-wrap items-center gap-[10px]">
+        <div class="flex flex-wrap items-center gap-2.5">
           <a
             href="#contact"
-            class="inline-flex h-[38px] items-center justify-center rounded-[7px] bg-[#2563eb] px-[16px] text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
+            class="bg-accent hover:bg-accent-hover inline-flex h-9.5 items-center justify-center rounded-[7px] px-4 text-[12.5px] font-semibold text-white transition-colors"
           >
             Start a conversation
           </a>
@@ -49,12 +54,12 @@ const initialStudy = CASE_STUDIES[0];
             type="button"
             id="hero-copy-email"
             data-copy={SITE_META.email}
-            class="inline-flex h-[38px] cursor-pointer items-center gap-2 rounded-[7px] border border-[#d6dce4] bg-white px-[15px] text-[12.5px] font-medium tracking-[-0.01em] text-[#111629] transition-colors hover:border-[#94a3b8] hover:bg-[#f8fafc]"
+            class="border-line-strong bg-surface text-ink inline-flex h-9.5 cursor-pointer items-center gap-2 rounded-[7px] border px-3.75 text-[12.5px] font-medium tracking-[-0.01em] transition-colors hover:border-slate-400 hover:bg-slate-50"
           >
             <span id="hero-copy-label">{SITE_META.email}</span>
             <svg
               id="hero-copy-icon"
-              class="h-[14px] w-[14px] text-[#525965]"
+              class="text-ink-muted size-3.5"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -62,18 +67,22 @@ const initialStudy = CASE_STUDIES[0];
               aria-hidden="true"
             >
               <rect x="9" y="9" width="11" height="11" rx="2"></rect>
-              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+              ></path>
             </svg>
             <svg
               id="hero-check-icon"
-              class="hidden h-[14px] w-[14px] text-[#15803d]"
+              class="hidden size-3.5 text-green-700"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
               stroke-width="2.2"
               aria-hidden="true"
             >
-              <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"></path>
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="m5 13 4 4L19 7"></path>
             </svg>
           </button>
         </div>
@@ -83,14 +92,14 @@ const initialStudy = CASE_STUDIES[0];
     <!-- Featured Case Study Stage -->
     <div
       id="work"
-      class="stage-wrap overflow-hidden rounded-[12px] border border-[#e2e6ec] bg-white"
+      class="stage-wrap border-line bg-surface overflow-hidden rounded-xl border"
     >
       <div class="stage-grid min-w-0">
         <!-- Left Project Tabs -->
         <div
           role="tablist"
           aria-label="Featured shipped projects"
-          class="grid min-w-0 grid-cols-2 border-b border-[#e2e6ec] md:flex md:flex-col md:border-r md:border-b-0 md:py-[12px]"
+          class="border-line grid min-w-0 grid-cols-2 border-b md:flex md:flex-col md:border-r md:border-b-0 md:py-3"
         >
           {
             CASE_STUDIES.map((study, index) => (
@@ -103,20 +112,20 @@ const initialStudy = CASE_STUDIES[0];
                 aria-controls="stage-content-panel"
                 data-study-id={study.id}
                 class:list={[
-                  'stage-tab-btn relative flex h-[40px] min-w-0 cursor-pointer items-center gap-2 px-[14px] text-left text-[12px] transition-colors md:h-[36px] md:px-[18px] md:text-[12.5px]',
+                  'stage-tab-btn relative flex h-10 min-w-0 cursor-pointer items-center gap-2 px-3.5 text-left text-xs transition-colors md:h-9 md:px-4.5 md:text-[12.5px]',
                   index === 0
-                    ? 'font-semibold text-[#111629]'
-                    : 'font-medium text-[#525965] hover:text-[#111629]',
+                    ? 'text-ink font-semibold'
+                    : 'text-ink-muted hover:text-ink font-medium',
                 ]}
               >
                 <span
                   class:list={[
-                    'stage-tab-indicator absolute right-3 bottom-0 left-3 h-[2px] rounded-full bg-[#2563eb] transition-opacity md:top-1/2 md:right-auto md:bottom-auto md:left-0 md:h-[20px] md:w-[3px] md:-translate-y-1/2 md:rounded-r-[2px]',
+                    'stage-tab-indicator bg-accent absolute right-3 bottom-0 left-3 h-0.5 rounded-full transition-opacity md:top-1/2 md:right-auto md:bottom-auto md:left-0 md:h-5 md:w-0.75 md:-translate-y-1/2 md:rounded-r-xs',
                     index === 0 ? 'opacity-100' : 'opacity-0',
                   ]}
                   aria-hidden="true"
                 />
-                <span class="tabular-nums text-[11.5px] font-medium text-[#525965]">
+                <span class="text-ink-muted text-[11.5px] font-medium tabular-nums">
                   {study.number}
                 </span>
                 <span class="truncate">{study.shortTitle}</span>
@@ -126,9 +135,9 @@ const initialStudy = CASE_STUDIES[0];
         </div>
 
         <!-- Center Product Preview -->
-        <div class="flex min-w-0 items-center justify-center p-[14px]">
+        <div class="flex min-w-0 items-center justify-center p-3.5">
           <div
-            class="aspect-[340/190] w-full overflow-hidden rounded-[8px] border border-[#e2e6ec] bg-[#eff2f6] shadow-[0_2px_8px_rgba(15,23,42,0.05)]"
+            class="border-line bg-preview aspect-340/190 w-full overflow-hidden rounded-lg border shadow-[0_2px_8px_rgba(15,23,42,0.05)]"
           >
             <img
               id="stage-preview-img"
@@ -138,7 +147,7 @@ const initialStudy = CASE_STUDIES[0];
               height="570"
               loading="eager"
               decoding="async"
-              class="h-full w-full object-cover object-top transition-opacity duration-200"
+              class="size-full object-cover object-top transition-opacity duration-200"
             />
           </div>
         </div>
@@ -148,65 +157,72 @@ const initialStudy = CASE_STUDIES[0];
           id="stage-content-panel"
           role="tabpanel"
           aria-labelledby={`stage-tab-${initialStudy.id}`}
-          class="stage-panel flex min-w-0 flex-col justify-start px-[16px] pt-[6px] pb-[16px] lg:pt-[22px] lg:pr-[16px] lg:pb-[16px] lg:pl-[12px]"
+          class="stage-panel flex min-w-0 flex-col justify-start px-4 pt-1.5 pb-4 lg:pt-5.5 lg:pr-4 lg:pb-4 lg:pl-3"
         >
-          <dl class="m-0 space-y-[11px]">
-            <div class="grid grid-cols-[54px_1fr] items-start gap-x-[8px]">
-              <dt class="text-[11px] leading-[1.4] font-semibold text-[#111629]">
+          <dl class="m-0 space-y-2.75">
+            <div class="grid grid-cols-[54px_1fr] items-start gap-x-2">
+              <dt class="text-ink text-[11px] leading-[1.4] font-semibold">
                 Problem
               </dt>
               <dd
                 id="stage-problem-text"
-                class="m-0 text-[11px] leading-[1.4] text-[#525965]"
+                class="text-ink-muted m-0 text-[11px] leading-[1.4]"
               >
                 {initialStudy.problem}
               </dd>
             </div>
 
-            <div class="grid grid-cols-[54px_1fr] items-start gap-x-[8px] border-t border-[#f1f4f8] pt-[11px]">
-              <dt class="text-[11px] leading-[1.4] font-semibold text-[#111629]">
+            <div
+              class="border-line-subtle grid grid-cols-[54px_1fr] items-start gap-x-2 border-t pt-2.75"
+            >
+              <dt class="text-ink text-[11px] leading-[1.4] font-semibold">
                 Solution
               </dt>
               <dd
                 id="stage-solution-text"
-                class="m-0 text-[11px] leading-[1.4] text-[#525965]"
+                class="text-ink-muted m-0 text-[11px] leading-[1.4]"
               >
                 {initialStudy.solution}
               </dd>
             </div>
 
-            <div class="grid grid-cols-[54px_1fr] items-start gap-x-[8px] border-t border-[#f1f4f8] pt-[11px]">
-              <dt class="text-[11px] leading-[1.4] font-semibold text-[#111629]">
+            <div
+              class="border-line-subtle grid grid-cols-[54px_1fr] items-start gap-x-2 border-t pt-2.75"
+            >
+              <dt class="text-ink text-[11px] leading-[1.4] font-semibold">
                 Impact
               </dt>
               <dd
                 id="stage-impact-text"
-                class="m-0 text-[11px] leading-[1.4] text-[#525965]"
+                class="text-ink-muted m-0 text-[11px] leading-[1.4]"
               >
                 {initialStudy.impact}
               </dd>
             </div>
           </dl>
 
-          <div class="mt-[22px]">
+          <div class="mt-5.5">
             <button
               type="button"
               id="stage-open-drawer"
               aria-expanded="false"
               aria-controls="case-study-drawer"
-              class="inline-flex cursor-pointer items-center gap-1.5 text-[11.5px] font-semibold text-[#2563eb] transition-colors hover:text-[#1d4ed8]"
+              class="text-accent hover:text-accent-hover inline-flex cursor-pointer items-center gap-1.5 text-[11.5px] font-semibold transition-colors"
             >
               <span id="stage-open-label">Open case study</span>
               <svg
                 id="stage-open-arrow"
-                class="h-[13px] w-[13px] transition-transform duration-200"
+                class="size-3.25 transition-transform duration-200"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
                 stroke-width="2.2"
                 aria-hidden="true"
               >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M5 12h14m-6-6 6 6-6 6"></path>
               </svg>
             </button>
           </div>
@@ -216,23 +232,33 @@ const initialStudy = CASE_STUDIES[0];
       <!-- Inline Expandable Full Case Study Drawer -->
       <div
         id="case-study-drawer"
-        class="case-drawer border-t border-transparent bg-[#f8fafc]"
+        class="case-drawer border-t border-transparent bg-slate-50"
         data-open="false"
       >
         <div class="case-drawer-inner">
-          <div class="border-t border-[#e2e6ec] px-5 py-6 sm:px-6">
-            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-[#e2e6ec] pb-4">
+          <div class="border-line border-t px-5 py-6 sm:px-6">
+            <div
+              class="border-line flex flex-wrap items-start justify-between gap-4 border-b pb-4"
+            >
               <div>
-                <h3 id="drawer-title" class="text-[18px] font-bold tracking-[-0.015em] text-[#111629]">
+                <h3
+                  id="drawer-title"
+                  class="text-ink text-lg font-bold tracking-[-0.015em]"
+                >
                   {initialStudy.title}
                 </h3>
-                <p id="drawer-meta" class="mt-1 text-[12px] font-medium text-[#525965]">
-                  {initialStudy.organization}, {initialStudy.period}, {initialStudy.role}
+                <p
+                  id="drawer-meta"
+                  class="text-ink-muted mt-1 text-xs font-medium"
+                >
+                  {initialStudy.organization}, {initialStudy.period}, {
+                    initialStudy.role
+                  }
                 </p>
                 <p
                   id="drawer-recognition"
                   class:list={[
-                    'mt-2 inline-flex items-center rounded-[5px] bg-accent-soft px-2 py-0.5 text-[11.5px] font-semibold text-[#2563eb]',
+                    'bg-accent-soft text-accent mt-2 inline-flex items-center rounded-[5px] px-2 py-0.5 text-[11.5px] font-semibold',
                     !initialStudy.details.recognition && 'hidden',
                   ]}
                 >
@@ -246,7 +272,7 @@ const initialStudy = CASE_STUDIES[0];
                       href={initialStudy.details.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex h-[32px] items-center gap-1.5 rounded-[7px] bg-[#2563eb] px-3 text-[12px] font-semibold text-white transition-colors hover:bg-[#1d4ed8]"
+                      class="bg-accent hover:bg-accent-hover inline-flex h-8 items-center gap-1.5 rounded-[7px] px-3 text-xs font-semibold text-white transition-colors"
                     >
                       Live demo
                     </a>
@@ -258,7 +284,7 @@ const initialStudy = CASE_STUDIES[0];
                       href={initialStudy.details.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex h-[32px] items-center gap-1.5 rounded-[7px] border border-[#d6dce4] bg-white px-3 text-[12px] font-semibold text-[#111629] transition-colors hover:border-[#94a3b8]"
+                      class="border-line-strong bg-surface text-ink inline-flex h-8 items-center gap-1.5 rounded-[7px] border px-3 text-xs font-semibold transition-colors hover:border-slate-400"
                     >
                       Source code
                     </a>
@@ -267,20 +293,31 @@ const initialStudy = CASE_STUDIES[0];
               </div>
             </div>
 
-            <p id="drawer-context" class="mt-4 max-w-[74ch] text-[13.5px] leading-[1.65] text-[#475569]">
+            <p
+              id="drawer-context"
+              class="mt-4 max-w-[74ch] text-[13.5px] leading-[1.65] text-slate-600"
+            >
               {initialStudy.details.context}
             </p>
 
             <div class="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
               <div>
-                <h4 class="text-[12px] font-bold tracking-[0.04em] text-[#111629] uppercase">
+                <h4
+                  class="text-ink text-xs font-bold tracking-[0.04em] uppercase"
+                >
                   What I built
                 </h4>
-                <ul id="drawer-deliverables" class="mt-2.5 space-y-2 text-[13px] leading-[1.55] text-[#475569]">
+                <ul
+                  id="drawer-deliverables"
+                  class="mt-2.5 space-y-2 text-[13px] leading-[1.55] text-slate-600"
+                >
                   {
                     initialStudy.details.deliverables.map((item) => (
                       <li class="flex items-start gap-2">
-                        <span class="mt-[7px] h-[5px] w-[5px] shrink-0 rounded-full bg-[#2563eb]" aria-hidden="true" />
+                        <span
+                          class="bg-accent mt-1.75 size-1.25 shrink-0 rounded-full"
+                          aria-hidden="true"
+                        />
                         <span>{item}</span>
                       </li>
                     ))
@@ -289,14 +326,22 @@ const initialStudy = CASE_STUDIES[0];
               </div>
 
               <div>
-                <h4 class="text-[12px] font-bold tracking-[0.04em] text-[#111629] uppercase">
+                <h4
+                  class="text-ink text-xs font-bold tracking-[0.04em] uppercase"
+                >
                   Stack and setup
                 </h4>
-                <ul id="drawer-highlights" class="mt-2.5 space-y-2 text-[13px] leading-[1.55] text-[#475569]">
+                <ul
+                  id="drawer-highlights"
+                  class="mt-2.5 space-y-2 text-[13px] leading-[1.55] text-slate-600"
+                >
                   {
                     initialStudy.details.engineeringHighlights.map((item) => (
                       <li class="flex items-start gap-2">
-                        <span class="mt-[7px] h-[5px] w-[5px] shrink-0 rounded-full bg-[#64748b]" aria-hidden="true" />
+                        <span
+                          class="mt-1.75 size-1.25 shrink-0 rounded-full bg-slate-500"
+                          aria-hidden="true"
+                        />
                         <span>{item}</span>
                       </li>
                     ))
@@ -367,7 +412,7 @@ const initialStudy = CASE_STUDIES[0];
       li.className = 'flex items-start gap-2';
 
       const dot = document.createElement('span');
-      dot.className = `mt-[7px] h-[5px] w-[5px] shrink-0 rounded-full ${dotColorClass}`;
+      dot.className = `mt-1.75 size-1.25 shrink-0 rounded-full ${dotColorClass}`;
       dot.setAttribute('aria-hidden', 'true');
 
       const text = document.createElement('span');
@@ -391,8 +436,8 @@ const initialStudy = CASE_STUDIES[0];
     link.textContent = label;
     link.className =
       variant === 'primary'
-        ? 'inline-flex h-[32px] items-center gap-1.5 rounded-[7px] bg-[#2563eb] px-3 text-[12px] font-semibold text-white transition-colors hover:bg-[#1d4ed8]'
-        : 'inline-flex h-[32px] items-center gap-1.5 rounded-[7px] border border-[#d6dce4] bg-white px-3 text-[12px] font-semibold text-[#111629] transition-colors hover:border-[#94a3b8]';
+        ? 'inline-flex h-8 items-center gap-1.5 rounded-[7px] bg-accent px-3 text-xs font-semibold text-white transition-colors hover:bg-accent-hover'
+        : 'inline-flex h-8 items-center gap-1.5 rounded-[7px] border border-line-strong bg-surface px-3 text-xs font-semibold text-ink transition-colors hover:border-slate-400';
     return link;
   }
 
@@ -405,9 +450,9 @@ const initialStudy = CASE_STUDIES[0];
       btn.setAttribute('aria-selected', String(isActive));
       btn.setAttribute('tabindex', isActive ? '0' : '-1');
       btn.classList.toggle('font-semibold', isActive);
-      btn.classList.toggle('text-[#111629]', isActive);
+      btn.classList.toggle('text-ink', isActive);
       btn.classList.toggle('font-medium', !isActive);
-      btn.classList.toggle('text-[#525965]', !isActive);
+      btn.classList.toggle('text-ink-muted', !isActive);
       const indicator = btn.querySelector('.stage-tab-indicator');
       if (indicator) {
         indicator.classList.toggle('opacity-100', isActive);
@@ -467,14 +512,14 @@ const initialStudy = CASE_STUDIES[0];
       renderBulletList(
         drawerDeliverables,
         study.details.deliverables,
-        'bg-[#2563eb]'
+        'bg-accent'
       );
     }
     if (drawerHighlights) {
       renderBulletList(
         drawerHighlights,
         study.details.engineeringHighlights,
-        'bg-[#64748b]'
+        'bg-slate-500'
       );
     }
     if (drawerLinks) {

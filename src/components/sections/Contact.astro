@@ -2,59 +2,91 @@
 import { SITE_META } from '../../data/portfolio';
 ---
 
-<section id="contact" class="border-t border-[#e2e6ec] bg-white py-[64px]">
+<section id="contact" class="border-line bg-surface border-t py-16">
   <div class="page-shell px-4 sm:px-6 lg:px-0">
-    <div class="overflow-hidden rounded-[12px] border border-[#e2e6ec] bg-white">
+    <div class="border-line bg-surface overflow-hidden rounded-xl border">
       <div class="grid grid-cols-1 lg:grid-cols-[340px_1fr]">
         <!-- Direct Contact Column -->
-        <div class="flex flex-col justify-between border-b border-[#e2e6ec] bg-[#f8f9fa] p-6 sm:p-8 lg:border-r lg:border-b-0">
+        <div
+          class="border-line bg-canvas flex flex-col justify-between border-b p-6 sm:p-8 lg:border-r lg:border-b-0"
+        >
           <div>
-            <h2 class="text-[22px] leading-[1.2] font-bold tracking-[-0.02em] text-[#111629]">
+            <h2
+              class="text-ink text-[22px] leading-[1.2] font-bold tracking-[-0.02em]"
+            >
               Start a conversation
             </h2>
-            <p class="mt-3 text-[13.5px] leading-[1.6] text-[#525965]">
-              Hiring for a remote Full Stack, Frontend, or Backend role? Email me directly or send a short note here.
+            <p class="text-ink-muted mt-3 text-[13.5px] leading-[1.6]">
+              Hiring for a remote Full Stack, Frontend, or Backend role? Email
+              me directly or send a short note here.
             </p>
 
-            <div class="mt-6 space-y-4 border-t border-[#e2e6ec] pt-6">
+            <div class="border-line mt-6 space-y-4 border-t pt-6">
               <div>
-                <p class="text-[11px] font-semibold tracking-[0.05em] text-[#64748b] uppercase">
+                <p
+                  class="text-[11px] font-semibold tracking-wider text-slate-500 uppercase"
+                >
                   Direct email
                 </p>
                 <button
                   type="button"
                   id="contact-copy-email"
                   data-copy={SITE_META.email}
-                  class="mt-1.5 inline-flex cursor-pointer items-center gap-2 text-[14px] font-semibold text-[#111629] transition-colors hover:text-[#2563eb]"
+                  class="text-ink hover:text-accent mt-1.5 inline-flex cursor-pointer items-center gap-2 text-sm font-semibold transition-colors"
                 >
                   <span id="contact-copy-label">{SITE_META.email}</span>
-                  <svg id="contact-copy-icon" class="h-3.5 w-3.5 text-[#525965]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <svg
+                    id="contact-copy-icon"
+                    class="text-ink-muted size-3.5"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                  >
                     <rect x="9" y="9" width="11" height="11" rx="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    <path
+                      d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                    ></path>
                   </svg>
-                  <svg id="contact-check-icon" class="hidden h-3.5 w-3.5 text-[#15803d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"></path>
+                  <svg
+                    id="contact-check-icon"
+                    class="hidden size-3.5 text-green-700"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="m5 13 4 4L19 7"></path>
                   </svg>
                 </button>
               </div>
 
               <div>
-                <p class="text-[11px] font-semibold tracking-[0.05em] text-[#64748b] uppercase">
+                <p
+                  class="text-[11px] font-semibold tracking-wider text-slate-500 uppercase"
+                >
                   Location and timezone
                 </p>
-                <p class="mt-1 text-[13.5px] font-medium text-[#111629]">
+                <p class="text-ink mt-1 text-[13.5px] font-medium">
                   {SITE_META.location}, Remote (UTC+7)
                 </p>
               </div>
             </div>
           </div>
 
-          <div class="mt-8 flex flex-wrap items-center gap-4 border-t border-[#e2e6ec] pt-5 text-[13px] font-medium text-[#525965]">
+          <div
+            class="border-line text-ink-muted mt-8 flex flex-wrap items-center gap-4 border-t pt-5 text-[13px] font-medium"
+          >
             <a
               href={SITE_META.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-[#111629]"
+              class="hover:text-ink"
             >
               LinkedIn
             </a>
@@ -62,7 +94,7 @@ import { SITE_META } from '../../data/portfolio';
               href={SITE_META.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-[#111629]"
+              class="hover:text-ink"
             >
               GitHub
             </a>
@@ -70,7 +102,7 @@ import { SITE_META } from '../../data/portfolio';
               href={SITE_META.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="hover:text-[#111629]"
+              class="hover:text-ink"
             >
               Instagram
             </a>
@@ -87,7 +119,10 @@ import { SITE_META } from '../../data/portfolio';
           >
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label for="contact-name" class="mb-1.5 block text-[12.5px] font-semibold text-[#111629]">
+                <label
+                  for="contact-name"
+                  class="text-ink mb-1.5 block text-[12.5px] font-semibold"
+                >
                   Your name
                 </label>
                 <input
@@ -96,13 +131,21 @@ import { SITE_META } from '../../data/portfolio';
                   name="name"
                   autocomplete="name"
                   placeholder="Alex Rivera"
-                  class="h-[40px] w-full rounded-[7px] border border-[#d6dce4] bg-white px-3.5 text-[13.5px] text-[#111629] placeholder:text-[#64748b] transition-colors focus:border-[#2563eb]"
+                  class="border-line-strong bg-surface text-ink focus:border-accent h-10 w-full rounded-[7px] border px-3.5 text-[13.5px] transition-colors placeholder:text-slate-500"
                 />
-                <p id="error-name" class="mt-1 hidden text-[12px] font-medium text-[#dc2626]" role="alert"></p>
+                <p
+                  id="error-name"
+                  class="mt-1 hidden text-xs font-medium text-red-600"
+                  role="alert"
+                >
+                </p>
               </div>
 
               <div>
-                <label for="contact-email" class="mb-1.5 block text-[12.5px] font-semibold text-[#111629]">
+                <label
+                  for="contact-email"
+                  class="text-ink mb-1.5 block text-[12.5px] font-semibold"
+                >
                   Work email
                 </label>
                 <input
@@ -111,14 +154,22 @@ import { SITE_META } from '../../data/portfolio';
                   name="email"
                   autocomplete="email"
                   placeholder="alex@company.com"
-                  class="h-[40px] w-full rounded-[7px] border border-[#d6dce4] bg-white px-3.5 text-[13.5px] text-[#111629] placeholder:text-[#64748b] transition-colors focus:border-[#2563eb]"
+                  class="border-line-strong bg-surface text-ink focus:border-accent h-10 w-full rounded-[7px] border px-3.5 text-[13.5px] transition-colors placeholder:text-slate-500"
                 />
-                <p id="error-email" class="mt-1 hidden text-[12px] font-medium text-[#dc2626]" role="alert"></p>
+                <p
+                  id="error-email"
+                  class="mt-1 hidden text-xs font-medium text-red-600"
+                  role="alert"
+                >
+                </p>
               </div>
             </div>
 
             <div>
-              <label for="contact-message" class="mb-1.5 block text-[12.5px] font-semibold text-[#111629]">
+              <label
+                for="contact-message"
+                class="text-ink mb-1.5 block text-[12.5px] font-semibold"
+              >
                 Message
               </label>
               <textarea
@@ -126,24 +177,43 @@ import { SITE_META } from '../../data/portfolio';
                 name="message"
                 rows="4"
                 placeholder="Tell me about your team, role, or timeline..."
-                class="w-full resize-none rounded-[7px] border border-[#d6dce4] bg-white p-3.5 text-[13.5px] text-[#111629] placeholder:text-[#64748b] transition-colors focus:border-[#2563eb]"
+                class="border-line-strong bg-surface text-ink focus:border-accent w-full resize-none rounded-[7px] border p-3.5 text-[13.5px] transition-colors placeholder:text-slate-500"
               ></textarea>
-              <p id="error-message" class="mt-1 hidden text-[12px] font-medium text-[#dc2626]" role="alert"></p>
+              <p
+                id="error-message"
+                class="mt-1 hidden text-xs font-medium text-red-600"
+                role="alert"
+              >
+              </p>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
               <button
                 type="submit"
                 id="contact-submit"
-                class="inline-flex h-[40px] cursor-pointer items-center justify-center gap-2 rounded-[7px] bg-[#2563eb] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#1d4ed8] disabled:cursor-not-allowed disabled:opacity-60"
+                class="bg-accent hover:bg-accent-hover inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-[7px] px-5 text-[13px] font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <span id="contact-submit-text">Send message</span>
-                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                <svg
+                  class="size-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 12h14m-6-6 6 6-6 6"></path>
                 </svg>
               </button>
 
-              <p id="contact-status" class="hidden text-[12.5px] font-medium text-[#15803d]" role="status">
+              <p
+                id="contact-status"
+                class="hidden text-[12.5px] font-medium text-green-700"
+                role="status"
+              >
                 Your email app opened with your message ready to send.
               </p>
             </div>
@@ -165,19 +235,27 @@ import { SITE_META } from '../../data/portfolio';
     copiedText: 'Copied to clipboard',
   });
 
-  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const form = document.getElementById(
+    'contact-form'
+  ) as HTMLFormElement | null;
   if (form) {
     const fields = {
       name: {
-        input: document.getElementById('contact-name') as HTMLInputElement | null,
+        input: document.getElementById(
+          'contact-name'
+        ) as HTMLInputElement | null,
         error: document.getElementById('error-name'),
       },
       email: {
-        input: document.getElementById('contact-email') as HTMLInputElement | null,
+        input: document.getElementById(
+          'contact-email'
+        ) as HTMLInputElement | null,
         error: document.getElementById('error-email'),
       },
       message: {
-        input: document.getElementById('contact-message') as HTMLTextAreaElement | null,
+        input: document.getElementById(
+          'contact-message'
+        ) as HTMLTextAreaElement | null,
         error: document.getElementById('error-message'),
       },
     };
@@ -185,8 +263,8 @@ import { SITE_META } from '../../data/portfolio';
     const setFieldError = (key: keyof typeof fields, msg: string) => {
       const f = fields[key];
       if (!f.input || !f.error) return;
-      f.input.classList.add('border-[#dc2626]');
-      f.input.classList.remove('border-[#d6dce4]');
+      f.input.classList.add('border-red-600');
+      f.input.classList.remove('border-line-strong');
       f.input.setAttribute('aria-invalid', 'true');
       f.error.textContent = msg;
       f.error.classList.remove('hidden');
@@ -195,8 +273,8 @@ import { SITE_META } from '../../data/portfolio';
     const clearFieldError = (key: keyof typeof fields) => {
       const f = fields[key];
       if (!f.input || !f.error) return;
-      f.input.classList.remove('border-[#dc2626]');
-      f.input.classList.add('border-[#d6dce4]');
+      f.input.classList.remove('border-red-600');
+      f.input.classList.add('border-line-strong');
       f.input.removeAttribute('aria-invalid');
       f.error.textContent = '';
       f.error.classList.add('hidden');
@@ -235,7 +313,9 @@ import { SITE_META } from '../../data/portfolio';
 
       if (invalid) return;
 
-      const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
+      const submitBtn = document.getElementById(
+        'contact-submit'
+      ) as HTMLButtonElement | null;
       const submitText = document.getElementById('contact-submit-text');
       const statusEl = document.getElementById('contact-status');
 

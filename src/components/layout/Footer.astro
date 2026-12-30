@@ -4,19 +4,20 @@ import { SITE_META } from '../../data/portfolio';
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-[#e2e6ec] bg-[#f8f9fa] py-8">
+<footer class="border-line bg-canvas border-t py-8">
   <div
-    class="page-shell flex flex-col items-start justify-between gap-4 px-4 text-[12.5px] text-[#64748b] sm:flex-row sm:items-center sm:px-6 lg:px-0"
+    class="page-shell flex flex-col items-start justify-between gap-4 px-4 text-[12.5px] text-slate-500 sm:flex-row sm:items-center sm:px-6 lg:px-0"
   >
     <p class="m-0">
-      &copy; {year} {SITE_META.name}. Based in Indonesia, available for remote teams.
+      &copy; {year}
+      {SITE_META.name}. Based in Indonesia, available for remote teams.
     </p>
     <div class="flex flex-wrap items-center gap-5">
       <a
         href={SITE_META.githubUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="transition-colors hover:text-[#111629]"
+        class="hover:text-ink transition-colors"
       >
         GitHub
       </a>
@@ -24,7 +25,7 @@ const year = new Date().getFullYear();
         href={SITE_META.linkedinUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="transition-colors hover:text-[#111629]"
+        class="hover:text-ink transition-colors"
       >
         LinkedIn
       </a>
@@ -32,13 +33,13 @@ const year = new Date().getFullYear();
         href={SITE_META.instagramUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="transition-colors hover:text-[#111629]"
+        class="hover:text-ink transition-colors"
       >
         Instagram
       </a>
       <a
         href={`mailto:${SITE_META.email}`}
-        class="transition-colors hover:text-[#111629]"
+        class="hover:text-ink transition-colors"
       >
         {SITE_META.email}
       </a>

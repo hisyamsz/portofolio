@@ -2,52 +2,60 @@
 import { CREDENTIALS, EXPERIENCE_ITEMS, SITE_META } from '../../data/portfolio';
 ---
 
-<section id="experience" class="border-t border-[#e2e6ec] bg-white py-[64px]">
+<section id="experience" class="border-line bg-surface border-t py-16">
   <div class="page-shell px-4 sm:px-6 lg:px-0">
     <!-- Hiring Manager Quick Summary -->
-    <div class="mb-[52px]">
-      <h2 class="text-[20px] font-bold tracking-[-0.015em] text-[#111629]">
+    <div class="mb-13">
+      <h2 class="text-ink text-xl font-bold tracking-[-0.015em]">
         Hiring snapshot
       </h2>
-      <p class="mt-1.5 max-w-[62ch] text-[13.5px] leading-[1.6] text-[#525965]">
+      <p class="text-ink-muted mt-1.5 max-w-[62ch] text-[13.5px] leading-[1.6]">
         Details for engineering leads and recruiters checking remote role fit.
       </p>
 
       <dl
-        class="mt-5 grid grid-cols-1 divide-y divide-[#e2e6ec] rounded-[12px] border border-[#e2e6ec] bg-[#f8f9fa] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
+        class="divide-line border-line bg-canvas mt-5 grid grid-cols-1 divide-y rounded-xl border sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
       >
         <div class="px-5 py-4">
-          <dt class="text-[11px] font-semibold tracking-[0.04em] text-[#64748b] uppercase">
+          <dt
+            class="text-[11px] font-semibold tracking-[0.04em] text-slate-500 uppercase"
+          >
             Availability
           </dt>
-          <dd class="mt-1.5 text-[13px] leading-[1.45] font-semibold text-[#111629]">
+          <dd class="text-ink mt-1.5 text-[13px] leading-[1.45] font-semibold">
             Remote full-time, contract, or internship
           </dd>
         </div>
 
-        <div class="px-5 py-4 sm:border-t sm:border-[#e2e6ec] lg:border-t-0">
-          <dt class="text-[11px] font-semibold tracking-[0.04em] text-[#64748b] uppercase">
+        <div class="sm:border-line px-5 py-4 sm:border-t lg:border-t-0">
+          <dt
+            class="text-[11px] font-semibold tracking-[0.04em] text-slate-500 uppercase"
+          >
             Location and timezone
           </dt>
-          <dd class="mt-1.5 text-[13px] leading-[1.45] font-semibold text-[#111629]">
+          <dd class="text-ink mt-1.5 text-[13px] leading-[1.45] font-semibold">
             {SITE_META.location} (UTC+7)
           </dd>
         </div>
 
-        <div class="px-5 py-4 sm:border-t sm:border-[#e2e6ec] lg:border-t-0">
-          <dt class="text-[11px] font-semibold tracking-[0.04em] text-[#64748b] uppercase">
+        <div class="sm:border-line px-5 py-4 sm:border-t lg:border-t-0">
+          <dt
+            class="text-[11px] font-semibold tracking-[0.04em] text-slate-500 uppercase"
+          >
             Roles
           </dt>
-          <dd class="mt-1.5 text-[13px] leading-[1.45] font-semibold text-[#111629]">
+          <dd class="text-ink mt-1.5 text-[13px] leading-[1.45] font-semibold">
             Full Stack, Frontend, or Backend
           </dd>
         </div>
 
-        <div class="px-5 py-4 sm:border-t sm:border-[#e2e6ec] lg:border-t-0">
-          <dt class="text-[11px] font-semibold tracking-[0.04em] text-[#64748b] uppercase">
+        <div class="sm:border-line px-5 py-4 sm:border-t lg:border-t-0">
+          <dt
+            class="text-[11px] font-semibold tracking-[0.04em] text-slate-500 uppercase"
+          >
             Communication
           </dt>
-          <dd class="mt-1.5 text-[13px] leading-[1.45] font-semibold text-[#111629]">
+          <dd class="text-ink mt-1.5 text-[13px] leading-[1.45] font-semibold">
             English and Indonesian, async-ready
           </dd>
         </div>
@@ -57,40 +65,41 @@ import { CREDENTIALS, EXPERIENCE_ITEMS, SITE_META } from '../../data/portfolio';
     <!-- Work & Internship Experience -->
     <div>
       <div>
-        <h2 class="text-[20px] font-bold tracking-[-0.015em] text-[#111629]">
+        <h2 class="text-ink text-xl font-bold tracking-[-0.015em]">
           Experience
         </h2>
-        <p class="mt-1.5 text-[13.5px] leading-[1.6] text-[#525965]">
-          Production web apps built and handed over to two Indonesian schools during internships.
+        <p class="text-ink-muted mt-1.5 text-[13.5px] leading-[1.6]">
+          Production web apps built and handed over to two Indonesian schools
+          during internships.
         </p>
       </div>
 
-      <div class="mt-6 divide-y divide-[#e2e6ec] border-t border-b border-[#e2e6ec]">
+      <div class="divide-line border-line mt-6 divide-y border-y">
         {
           EXPERIENCE_ITEMS.map((item) => (
             <article class="grid grid-cols-1 gap-4 py-6 md:grid-cols-[220px_1fr] md:gap-8">
               <div>
-                <p class="tabular-nums text-[12.5px] font-semibold text-[#111629]">
+                <p class="text-ink text-[12.5px] font-semibold tabular-nums">
                   {item.period}
                 </p>
-                <p class="mt-1 text-[13px] font-medium text-[#525965]">
+                <p class="text-ink-muted mt-1 text-[13px] font-medium">
                   {item.organization}
                 </p>
-                <p class="mt-0.5 text-[12px] text-[#64748b]">{item.type}</p>
+                <p class="mt-0.5 text-xs text-slate-500">{item.type}</p>
               </div>
 
               <div>
-                <h3 class="text-[15.5px] font-bold tracking-[-0.01em] text-[#111629]">
+                <h3 class="text-ink text-[15.5px] font-bold tracking-[-0.01em]">
                   {item.role}
                 </h3>
-                <p class="mt-2 max-w-[65ch] text-[13.5px] leading-[1.6] text-[#475569]">
+                <p class="mt-2 max-w-[65ch] text-[13.5px] leading-[1.6] text-slate-600">
                   {item.summary}
                 </p>
-                <ul class="mt-3.5 space-y-2 text-[13px] leading-[1.55] text-[#525965]">
+                <ul class="text-ink-muted mt-3.5 space-y-2 text-[13px] leading-[1.55]">
                   {item.outcomes.map((outcome) => (
                     <li class="flex items-start gap-2.5">
                       <span
-                        class="mt-[7px] h-[5px] w-[5px] shrink-0 rounded-full bg-[#2563eb]"
+                        class="bg-accent mt-1.75 size-1.25 shrink-0 rounded-full"
                         aria-hidden="true"
                       />
                       <span>{outcome}</span>
@@ -103,11 +112,21 @@ import { CREDENTIALS, EXPERIENCE_ITEMS, SITE_META } from '../../data/portfolio';
                       href={item.linkUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#2563eb] transition-colors hover:text-[#1d4ed8]"
+                      class="text-accent hover:text-accent-hover inline-flex items-center gap-1.5 text-[12.5px] font-semibold transition-colors"
                     >
                       <span>{item.linkLabel}</span>
-                      <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                      <svg
+                        class="size-3.5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M5 12h14m-6-6 6 6-6 6"
+                        />
                       </svg>
                     </a>
                   </div>
@@ -120,17 +139,21 @@ import { CREDENTIALS, EXPERIENCE_ITEMS, SITE_META } from '../../data/portfolio';
     </div>
 
     <!-- Education & Certifications -->
-    <div class="mt-[52px]">
-      <h2 class="text-[18px] font-bold tracking-[-0.015em] text-[#111629]">
+    <div class="mt-13">
+      <h2 class="text-ink text-lg font-bold tracking-[-0.015em]">
         Education and certifications
       </h2>
       <div class="mt-5 grid grid-cols-1 gap-x-9 gap-y-6 md:grid-cols-2">
         {
           CREDENTIALS.map((cred) => (
-            <div class="border-t border-[#e2e6ec] pt-4">
-              <h3 class="text-[13.5px] font-bold text-[#111629]">{cred.title}</h3>
-              <p class="mt-0.5 text-[12px] font-medium text-[#2563eb]">{cred.issuer}</p>
-              <p class="mt-1.5 text-[12.5px] leading-[1.55] text-[#525965]">{cred.detail}</p>
+            <div class="border-line border-t pt-4">
+              <h3 class="text-ink text-[13.5px] font-bold">{cred.title}</h3>
+              <p class="text-accent mt-0.5 text-xs font-medium">
+                {cred.issuer}
+              </p>
+              <p class="text-ink-muted mt-1.5 text-[12.5px] leading-[1.55]">
+                {cred.detail}
+              </p>
             </div>
           ))
         }

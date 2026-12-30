@@ -2,73 +2,101 @@
 import { ADDITIONAL_WORK, SITE_META } from '../../data/portfolio';
 ---
 
-<section id="exploration" class="border-t border-[#e2e6ec] bg-[#f8f9fa] py-[60px]">
+<section id="exploration" class="border-line bg-canvas border-t py-15">
   <div class="page-shell px-4 sm:px-6 lg:px-0">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h2 class="text-[20px] font-bold tracking-[-0.015em] text-[#111629]">
+        <h2 class="text-ink text-xl font-bold tracking-[-0.015em]">
           Other projects
         </h2>
-        <p class="mt-1.5 max-w-[64ch] text-[13.5px] leading-[1.6] text-[#525965]">
-          Smaller technical projects covering Go backend APIs, relational database engineering, and static web performance.
+        <p
+          class="text-ink-muted mt-1.5 max-w-[64ch] text-[13.5px] leading-[1.6]"
+        >
+          Smaller technical projects covering Go backend APIs, relational
+          database engineering, and static web performance.
         </p>
       </div>
       <a
         href={SITE_META.githubUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#2563eb] transition-colors hover:text-[#1d4ed8]"
+        class="text-accent hover:text-accent-hover inline-flex items-center gap-1.5 text-[12.5px] font-semibold transition-colors"
       >
         <span>More on GitHub</span>
-        <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+        <svg
+          class="size-3.5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M7 17 17 7M9 7h8v8"></path>
         </svg>
       </a>
     </div>
 
-    <div class="mt-6 divide-y divide-[#e2e6ec] overflow-hidden rounded-[12px] border border-[#e2e6ec] bg-white">
+    <div
+      class="divide-line border-line bg-surface mt-6 divide-y overflow-hidden rounded-xl border"
+    >
       {
         ADDITIONAL_WORK.map((project) => (
           <details class="group">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-[#f8fafc] [&::-webkit-details-marker]:hidden">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <h3 class="text-[14px] font-bold text-[#111629]">{project.title}</h3>
-                  <span class="text-[12px] font-medium text-[#64748b]">{project.category}</span>
+                  <h3 class="text-ink text-sm font-bold">{project.title}</h3>
+                  <span class="text-xs font-medium text-slate-500">
+                    {project.category}
+                  </span>
                 </div>
-                <p class="mt-1 text-[13px] leading-[1.55] text-[#525965]">{project.summary}</p>
+                <p class="text-ink-muted mt-1 text-[13px] leading-[1.55]">
+                  {project.summary}
+                </p>
               </div>
               <svg
-                class="h-4 w-4 shrink-0 text-[#64748b] transition-transform duration-200 group-open:rotate-180"
+                class="size-4 shrink-0 text-slate-500 transition-transform duration-200 group-open:rotate-180"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
                 stroke-width="2"
                 aria-hidden="true"
               >
-                <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="m6 9 6 6 6-6"
+                />
               </svg>
             </summary>
-            <div class="border-t border-[#f1f4f8] bg-[#f8fafc] px-5 py-4">
-              <p class="max-w-[70ch] text-[13px] leading-[1.6] text-[#475569]">{project.detail}</p>
+            <div class="border-line-subtle border-t bg-slate-50 px-5 py-4">
+              <p class="max-w-[70ch] text-[13px] leading-[1.6] text-slate-600">
+                {project.detail}
+              </p>
               {project.repoUrl && (
                 <div class="mt-3">
                   <a
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#2563eb] transition-colors hover:text-[#1d4ed8]"
+                    class="text-accent hover:text-accent-hover inline-flex items-center gap-1.5 text-[12.5px] font-semibold transition-colors"
                   >
                     <span>Source code</span>
                     <svg
-                      class="h-3.5 w-3.5"
+                      class="size-3.5"
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
                       stroke-width="2"
                       aria-hidden="true"
                     >
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M9 7h8v8" />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M7 17 17 7M9 7h8v8"
+                      />
                     </svg>
                   </a>
                 </div>

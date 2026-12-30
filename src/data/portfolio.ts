@@ -302,6 +302,7 @@ export const CREDENTIALS = [
   {
     title: 'JavaScript Algorithms and Data Structures',
     issuer: 'freeCodeCamp, Jan 2024',
-    detail: 'Algorithmic problem solving and core data structures in JavaScript.',
+    detail:
+      'Algorithmic problem solving and core data structures in JavaScript.',
   },
 ];
