@@ -1,6 +1,7 @@
 ---
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
+import { SITE_META } from '../data/portfolio';
 import '../styles/global.css';
 
 interface Props {
@@ -10,9 +11,9 @@ interface Props {
 }
 
 const {
-  title = 'Hisyam Santoso - Web Developer',
-  description = 'Hisyam Santoso - Web Developer & Computer Science student specializing in frontend engineering, backend development, and web solutions.',
-  image = '/img/profile.jpeg',
+  title = `${SITE_META.name}, ${SITE_META.role}`,
+  description = `${SITE_META.role} in ${SITE_META.location} (${SITE_META.timezone}). I build production web apps and own features across the frontend and backend.`,
+  image = '/assets/plates/hero-portrait.png',
 } = Astro.props;
 
 const siteUrl =
@@ -23,16 +24,12 @@ const imageURL = new URL(image, siteUrl).href;
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Hisyam Santoso',
+  name: SITE_META.name,
   url: siteUrl,
   image: imageURL,
-  jobTitle: 'Web Developer',
-  description: description,
-  sameAs: [
-    'https://github.com/hisyamsz',
-    'https://www.linkedin.com/in/hisyam-santoso',
-    'https://instagram.com/hisyamsz_/',
-  ],
+  jobTitle: SITE_META.role,
+  description,
+  sameAs: [SITE_META.githubUrl, SITE_META.linkedinUrl, SITE_META.instagramUrl],
 };
 ---
 
@@ -45,50 +42,33 @@ const personSchema = {
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalURL} />
-    <meta
-      name="keywords"
-      content="Hisyam Santoso, Web Developer, Frontend Engineer, Backend Developer, Software Engineer, Portfolio, Computer Science, LibraFlow LMS"
-    />
-    <meta name="author" content="Hisyam Santoso" />
+    <meta name="author" content={SITE_META.name} />
 
-    <!-- Open Graph / Facebook / WhatsApp -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageURL} />
-    <meta property="og:image:alt" content="Hisyam Santoso" />
-    <meta property="og:site_name" content="Hisyam Santoso Portfolio" />
+    <meta property="og:image:alt" content={SITE_META.name} />
+    <meta property="og:site_name" content={SITE_META.name} />
 
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalURL} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageURL} />
-    <meta name="twitter:image:alt" content="Hisyam Santoso" />
+    <meta name="twitter:image:alt" content={SITE_META.name} />
 
     <link rel="icon" href="/img/profile.jpeg" type="image/jpeg" />
     <link rel="apple-touch-icon" href="/img/profile.jpeg" />
 
-    <!-- Schema.org JSON-LD Structured Data for Google Search -->
     <script
       type="application/ld+json"
       is:inline
       set:html={JSON.stringify(personSchema)}
     />
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
-      rel="stylesheet"
-    />
   </head>
-  <body
-    class="selection:bg-primary bg-slate-50 antialiased selection:text-white"
-  >
+  <body class="bg-canvas text-ink antialiased">
     <slot />
     <SpeedInsights />
     <Analytics />

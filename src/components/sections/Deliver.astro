@@ -1,0 +1,30 @@
+---
+import { TEAM_CAPABILITIES } from '../../data/portfolio';
+---
+
+<section id="deliver" class="hero-canvas deliver-band">
+  <div class="page-shell px-4 sm:px-6 lg:px-0">
+    <h2
+      class="mb-[12px] text-[19px] font-bold tracking-[-0.015em] text-[#111629] lg:mb-[1vw] lg:text-[clamp(19px,1.42vw,21px)]"
+    >
+      What I deliver for your team
+    </h2>
+    <div class="grid grid-cols-1 gap-x-[36px] gap-y-[26px] md:grid-cols-2">
+      {
+        TEAM_CAPABILITIES.map((cap, idx) => (
+          <div class:list={[idx >= 2 && 'border-t border-[#e2e6ec] pt-[20px]']}>
+            <h3 class="text-[14px] font-bold tracking-[-0.01em] text-[#111629] lg:text-[clamp(14px,1vw,15.5px)]">
+              {cap.title}
+            </h3>
+            <p class="mt-[3px] text-[13px] leading-[1.5] text-[#525965] lg:text-[clamp(13px,0.92vw,13.5px)]">
+              {cap.summary}
+            </p>
+            <p class="mt-[6px] text-[12.5px] leading-[1.5] text-[#525965] lg:text-[clamp(12.5px,0.88vw,13px)]">
+              {cap.proof}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

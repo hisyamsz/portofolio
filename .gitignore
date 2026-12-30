@@ -15,10 +15,20 @@ pnpm-debug.log*
 
 # environment variables
 .env
+.env.local
 .env.production
+.env.*.local
+
+# deployment
+.vercel/
 
 # macOS-specific files
 .DS_Store
 
 # jetbrains setting folder
 .idea/
+
+# local design and planning docs
+.impeccable/
+DESIGN.md
+PRODUCT.md

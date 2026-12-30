@@ -1,375 +1,260 @@
 ---
-// Contact.astro
+import { SITE_META } from '../../data/portfolio';
 ---
 
-<section id="contact" class="bg-slate-50 pt-28 pb-24">
-  <div class="container">
-    <div class="reveal mb-16 w-full px-4 text-center">
-      <h2
-        class="text-dark mb-4 text-4xl font-extrabold tracking-tight lg:text-5xl"
-      >
-        Get In <span class="text-amber-700">Touch</span>
-      </h2>
-      <p class="text-secondary mx-auto max-w-2xl font-medium md:text-lg">
-        Mari berkolaborasi! Jangan ragu untuk menghubungi saya untuk
-        mendiskusikan proyek atau peluang kerja sama.
-      </p>
-    </div>
+<section id="contact" class="border-t border-[#e2e6ec] bg-white py-[64px]">
+  <div class="page-shell px-4 sm:px-6 lg:px-0">
+    <div class="overflow-hidden rounded-[12px] border border-[#e2e6ec] bg-white">
+      <div class="grid grid-cols-1 lg:grid-cols-[340px_1fr]">
+        <!-- Direct Contact Column -->
+        <div class="flex flex-col justify-between border-b border-[#e2e6ec] bg-[#f8f9fa] p-6 sm:p-8 lg:border-r lg:border-b-0">
+          <div>
+            <h2 class="text-[22px] leading-[1.2] font-bold tracking-[-0.02em] text-[#111629]">
+              Start a conversation
+            </h2>
+            <p class="mt-3 text-[13.5px] leading-[1.6] text-[#525965]">
+              Hiring for a remote Full Stack, Frontend, or Backend role? Email me directly or send a short note here.
+            </p>
 
-    <div
-      class="reveal mx-auto flex max-w-5xl flex-wrap overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-xl"
-    >
-      <div
-        class="bg-dark relative flex w-full flex-col justify-between overflow-hidden p-10 text-white lg:w-5/12"
-      >
-        <div class="relative z-10">
-          <h3 class="mb-4 text-3xl font-bold">Let's connect!</h3>
-          <p class="mb-8 leading-relaxed text-white/90">
-            Saya selalu terbuka untuk mendiskusikan pekerjaan desain produk atau
-            peluang kemitraan.
-          </p>
-
-          <div class="space-y-6">
-            <div
-              class="copy-trigger group relative flex cursor-pointer items-start"
-              data-copy="hisyam.s901@gmail.com"
-              title="Klik untuk menyalin"
-            >
-              <svg
-                class="mt-1 mr-4 h-6 w-6 transition-transform group-hover:scale-110 group-hover:text-amber-500"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                ></path>
-              </svg>
+            <div class="mt-6 space-y-4 border-t border-[#e2e6ec] pt-6">
               <div>
-                <h4
-                  class="text-lg font-semibold transition-colors group-hover:text-amber-500"
+                <p class="text-[11px] font-semibold tracking-[0.05em] text-[#64748b] uppercase">
+                  Direct email
+                </p>
+                <button
+                  type="button"
+                  id="contact-copy-email"
+                  data-copy={SITE_META.email}
+                  class="mt-1.5 inline-flex cursor-pointer items-center gap-2 text-[14px] font-semibold text-[#111629] transition-colors hover:text-[#2563eb]"
                 >
-                  Email
-                </h4>
-                <p
-                  class="text-white/80 transition-colors group-hover:text-white"
-                >
-                  hisyam.s901@gmail.com
+                  <span id="contact-copy-label">{SITE_META.email}</span>
+                  <svg id="contact-copy-icon" class="h-3.5 w-3.5 text-[#525965]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <svg id="contact-check-icon" class="hidden h-3.5 w-3.5 text-[#15803d]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <div>
+                <p class="text-[11px] font-semibold tracking-[0.05em] text-[#64748b] uppercase">
+                  Location and timezone
+                </p>
+                <p class="mt-1 text-[13.5px] font-medium text-[#111629]">
+                  {SITE_META.location}, Remote (UTC+7)
                 </p>
               </div>
-              <div
-                class="text-dark copy-tooltip pointer-events-none absolute -top-10 left-12 translate-y-2 rounded-lg bg-white px-3 py-1.5 text-xs font-bold opacity-0 shadow-lg transition-all duration-300"
-              >
-                Tersalin! ✓
-                <div
-                  class="absolute -bottom-1 left-4 h-2 w-2 rotate-45 bg-white"
-                >
-                </div>
-              </div>
             </div>
-            <div class="flex items-start">
-              <svg
-                class="mt-1 mr-4 h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                ></path>
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-              </svg>
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4 border-t border-[#e2e6ec] pt-5 text-[13px] font-medium text-[#525965]">
+            <a
+              href={SITE_META.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[#111629]"
+            >
+              LinkedIn
+            </a>
+            <a
+              href={SITE_META.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[#111629]"
+            >
+              GitHub
+            </a>
+            <a
+              href={SITE_META.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[#111629]"
+            >
+              Instagram
+            </a>
+          </div>
+        </div>
+
+        <!-- Inquiry Form Column -->
+        <div class="p-6 sm:p-8">
+          <form
+            id="contact-form"
+            data-recipient={SITE_META.email}
+            novalidate
+            class="space-y-4"
+          >
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <h4 class="text-lg font-semibold">Lokasi</h4>
-                <p class="text-white/80">Tangerang, Banten, Indonesia</p>
+                <label for="contact-name" class="mb-1.5 block text-[12.5px] font-semibold text-[#111629]">
+                  Your name
+                </label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  autocomplete="name"
+                  placeholder="Alex Rivera"
+                  class="h-[40px] w-full rounded-[7px] border border-[#d6dce4] bg-white px-3.5 text-[13.5px] text-[#111629] placeholder:text-[#64748b] transition-colors focus:border-[#2563eb]"
+                />
+                <p id="error-name" class="mt-1 hidden text-[12px] font-medium text-[#dc2626]" role="alert"></p>
+              </div>
+
+              <div>
+                <label for="contact-email" class="mb-1.5 block text-[12.5px] font-semibold text-[#111629]">
+                  Work email
+                </label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="alex@company.com"
+                  class="h-[40px] w-full rounded-[7px] border border-[#d6dce4] bg-white px-3.5 text-[13.5px] text-[#111629] placeholder:text-[#64748b] transition-colors focus:border-[#2563eb]"
+                />
+                <p id="error-email" class="mt-1 hidden text-[12px] font-medium text-[#dc2626]" role="alert"></p>
               </div>
             </div>
-          </div>
-        </div>
 
-        <div
-          class="absolute -right-24 -bottom-24 h-64 w-64 rounded-full bg-white opacity-10"
-        >
-        </div>
-        <div
-          class="absolute -top-10 -left-10 h-32 w-32 rounded-full bg-white opacity-10"
-        >
-        </div>
-      </div>
-
-      <div class="w-full p-10 lg:w-7/12 lg:p-14">
-        <form id="contact-form">
-          <div class="-mx-4 mb-6 flex flex-wrap">
-            <div class="mb-6 w-full px-4 md:mb-0 md:w-1/2">
-              <label for="name" class="text-dark mb-2 block text-sm font-bold"
-                >Nama Lengkap</label
-              >
-              <input
-                type="text"
-                id="name"
-                placeholder="John Doe"
-                autocomplete="off"
-                class="text-dark focus:ring-primary/50 focus:border-primary w-full rounded-xl border border-slate-200 bg-slate-50 p-4 transition-colors focus:ring-2 focus:outline-none"
-              />
+            <div>
+              <label for="contact-message" class="mb-1.5 block text-[12.5px] font-semibold text-[#111629]">
+                Message
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                placeholder="Tell me about your team, role, or timeline..."
+                class="w-full resize-none rounded-[7px] border border-[#d6dce4] bg-white p-3.5 text-[13.5px] text-[#111629] placeholder:text-[#64748b] transition-colors focus:border-[#2563eb]"
+              ></textarea>
+              <p id="error-message" class="mt-1 hidden text-[12px] font-medium text-[#dc2626]" role="alert"></p>
             </div>
-            <div class="w-full px-4 md:w-1/2">
-              <label for="email" class="text-dark mb-2 block text-sm font-bold"
-                >Alamat Email</label
+
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <button
+                type="submit"
+                id="contact-submit"
+                class="inline-flex h-[40px] cursor-pointer items-center justify-center gap-2 rounded-[7px] bg-[#2563eb] px-5 text-[13px] font-semibold text-white transition-colors hover:bg-[#1d4ed8] disabled:cursor-not-allowed disabled:opacity-60"
               >
-              <input
-                type="email"
-                id="email"
-                placeholder="john@example.com"
-                autocomplete="off"
-                class="text-dark focus:ring-primary/50 focus:border-primary w-full rounded-xl border border-slate-200 bg-slate-50 p-4 transition-colors focus:ring-2 focus:outline-none"
-              />
+                <span id="contact-submit-text">Send message</span>
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+
+              <p id="contact-status" class="hidden text-[12.5px] font-medium text-[#15803d]" role="status">
+                Your email app opened with your message ready to send.
+              </p>
             </div>
-          </div>
-
-          <div class="mb-6">
-            <label for="message" class="text-dark mb-2 block text-sm font-bold"
-              >Pesan Anda</label
-            >
-            <textarea
-              id="message"
-              placeholder="Tuliskan pesan Anda di sini..."
-              autocomplete="off"
-              class="text-dark focus:ring-primary/50 focus:border-primary h-40 w-full resize-none rounded-xl border border-slate-200 bg-slate-50 p-4 transition-colors focus:ring-2 focus:outline-none"
-            ></textarea>
-          </div>
-
-          <button
-            type="submit"
-            id="submit-btn"
-            class="text-dark bg-primary hover:shadow-primary/50 inline-flex w-full items-center justify-center rounded-xl px-8 py-4 text-base font-bold shadow-lg transition-all duration-300 ease-in-out hover:-translate-y-1 hover:bg-amber-500 md:w-auto"
-          >
-            <svg
-              id="btn-spinner"
-              class="text-dark mr-2 hidden h-5 w-5 animate-spin"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <circle
-                class="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                stroke-width="4"></circle>
-              <path
-                class="opacity-75"
-                fill="currentColor"
-                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-              ></path>
-            </svg>
-            <span id="btn-text">Kirim Pesan</span>
-            <svg
-              id="btn-icon"
-              class="ml-2 h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
-            </svg>
-          </button>
-          <p
-            id="form-success"
-            class="mt-4 flex hidden items-center gap-2 text-sm font-semibold text-emerald-600"
-          >
-            <svg
-              class="h-4 w-4"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M5 13l4 4L19 7"></path>
-            </svg>
-            Aplikasi email Anda telah dibuka! Silakan kirim pesan dari sana.
-          </p>
-        </form>
+          </form>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const copyTriggers = document.querySelectorAll('.copy-trigger');
-    copyTriggers.forEach((trigger) => {
-      trigger.addEventListener('click', async () => {
-        const copyText = trigger.getAttribute('data-copy');
-        if (copyText) {
-          try {
-            await navigator.clipboard.writeText(copyText);
-            const tooltip = trigger.querySelector('.copy-tooltip');
-            if (tooltip) {
-              tooltip.classList.remove(
-                'opacity-0',
-                'translate-y-2',
-                'pointer-events-none'
-              );
-              tooltip.classList.add('opacity-100', 'translate-y-0');
-              setTimeout(() => {
-                tooltip.classList.remove('opacity-100', 'translate-y-0');
-                tooltip.classList.add(
-                  'opacity-0',
-                  'translate-y-2',
-                  'pointer-events-none'
-                );
-              }, 2000);
-            }
-          } catch (err) {
-            console.error('Failed to copy!', err);
-          }
-        }
-      });
+  import { bindCopyEmailButton } from '../../utils/clipboard';
+
+  bindCopyEmailButton({
+    buttonId: 'contact-copy-email',
+    labelId: 'contact-copy-label',
+    copyIconId: 'contact-copy-icon',
+    checkIconId: 'contact-check-icon',
+    copiedText: 'Copied to clipboard',
+  });
+
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const fields = {
+      name: {
+        input: document.getElementById('contact-name') as HTMLInputElement | null,
+        error: document.getElementById('error-name'),
+      },
+      email: {
+        input: document.getElementById('contact-email') as HTMLInputElement | null,
+        error: document.getElementById('error-email'),
+      },
+      message: {
+        input: document.getElementById('contact-message') as HTMLTextAreaElement | null,
+        error: document.getElementById('error-message'),
+      },
+    };
+
+    const setFieldError = (key: keyof typeof fields, msg: string) => {
+      const f = fields[key];
+      if (!f.input || !f.error) return;
+      f.input.classList.add('border-[#dc2626]');
+      f.input.classList.remove('border-[#d6dce4]');
+      f.input.setAttribute('aria-invalid', 'true');
+      f.error.textContent = msg;
+      f.error.classList.remove('hidden');
+    };
+
+    const clearFieldError = (key: keyof typeof fields) => {
+      const f = fields[key];
+      if (!f.input || !f.error) return;
+      f.input.classList.remove('border-[#dc2626]');
+      f.input.classList.add('border-[#d6dce4]');
+      f.input.removeAttribute('aria-invalid');
+      f.error.textContent = '';
+      f.error.classList.add('hidden');
+    };
+
+    (['name', 'email', 'message'] as const).forEach((key) => {
+      fields[key].input?.addEventListener('input', () => clearFieldError(key));
     });
 
-    const form = document.getElementById('contact-form') as HTMLFormElement;
-    if (!form) return;
-
-    function setError(id: string, msg: string) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.add(
-        'border-red-500',
-        'ring-2',
-        'ring-red-300',
-        'focus:ring-red-300',
-        'focus:border-red-500'
-      );
-      el.classList.remove(
-        'border-slate-200',
-        'focus:ring-primary/50',
-        'focus:border-primary'
-      );
-
-      let hint = el.parentElement?.querySelector('.field-error');
-      if (!hint) {
-        hint = document.createElement('p');
-        hint.className =
-          'field-error mt-1.5 text-xs font-semibold text-red-500 animate-slide-in-up';
-        el.parentElement?.appendChild(hint);
-      }
-      hint.textContent = msg;
-    }
-
-    function clearError(id: string) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove(
-        'border-red-500',
-        'ring-2',
-        'ring-red-300',
-        'focus:ring-red-300',
-        'focus:border-red-500'
-      );
-      el.classList.add(
-        'border-slate-200',
-        'focus:ring-primary/50',
-        'focus:border-primary'
-      );
-      const hint = el.parentElement?.querySelector('.field-error');
-      if (hint) hint.remove();
-    }
-
-    ['name', 'email', 'message'].forEach((id) => {
-      document
-        .getElementById(id)
-        ?.addEventListener('input', () => clearError(id));
-    });
-
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
+      const nameVal = fields.name.input?.value.trim() || '';
+      const emailVal = fields.email.input?.value.trim() || '';
+      const msgVal = fields.message.input?.value.trim() || '';
 
-      const nameEl = document.getElementById('name') as HTMLInputElement;
-      const emailEl = document.getElementById('email') as HTMLInputElement;
-      const messageEl = document.getElementById(
-        'message'
-      ) as HTMLTextAreaElement;
+      clearFieldError('name');
+      clearFieldError('email');
+      clearFieldError('message');
 
-      const name = nameEl.value.trim();
-      const email = emailEl.value.trim();
-      const message = messageEl.value.trim();
-
-      clearError('name');
-      clearError('email');
-      clearError('message');
-
-      let hasError = false;
-
-      if (!name) {
-        setError('name', 'Nama lengkap tidak boleh kosong.');
-        hasError = true;
+      let invalid = false;
+      if (!nameVal) {
+        setFieldError('name', 'Please enter your name.');
+        invalid = true;
       }
-      if (!email) {
-        setError('email', 'Alamat email tidak boleh kosong.');
-        hasError = true;
-      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        setError('email', 'Format email tidak valid.');
-        hasError = true;
+      if (!emailVal) {
+        setFieldError('email', 'Please enter your email address.');
+        invalid = true;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        setFieldError('email', 'Please enter a valid email address.');
+        invalid = true;
       }
-      if (!message) {
-        setError('message', 'Pesan tidak boleh kosong.');
-        hasError = true;
+      if (!msgVal) {
+        setFieldError('message', 'Please write a brief message.');
+        invalid = true;
       }
 
-      if (hasError) return;
+      if (invalid) return;
 
-      const submitBtn = document.getElementById(
-        'submit-btn'
-      ) as HTMLButtonElement;
-      const btnSpinner = document.getElementById('btn-spinner');
-      const btnIcon = document.getElementById('btn-icon');
-      const btnText = document.getElementById('btn-text');
-      const successMsg = document.getElementById('form-success');
+      const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
+      const submitText = document.getElementById('contact-submit-text');
+      const statusEl = document.getElementById('contact-status');
 
       if (submitBtn) submitBtn.disabled = true;
-      if (btnSpinner) btnSpinner.classList.remove('hidden');
-      if (btnIcon) btnIcon.classList.add('hidden');
-      if (btnText) btnText.textContent = 'Mengirim...';
+      if (submitText) submitText.textContent = 'Opening email...';
+
+      const subject = encodeURIComponent(`[Portfolio] Message from ${nameVal}`);
+      const body = encodeURIComponent(
+        `Hi Hisyam,\n\nName: ${nameVal}\nEmail: ${emailVal}\n\n${msgVal}`
+      );
+      const recipient = form.dataset.recipient || '';
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
 
       setTimeout(() => {
-        const to = 'hisyam.s901@gmail.com';
-        const subject = encodeURIComponent(`[Portofolio] Pesan dari ${name}`);
-        const body = encodeURIComponent(
-          `Halo Hisyam,\n\nNama   : ${name}\nEmail  : ${email}\n\nPesan :\n${message}\n\nSalam,\n${name}`
-        );
-
-        window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
-
-        if (btnSpinner) btnSpinner.classList.add('hidden');
-        if (btnIcon) btnIcon.classList.remove('hidden');
-        if (btnText) btnText.textContent = 'Terkirim ✓';
-        if (successMsg) successMsg.classList.remove('hidden');
-
-        setTimeout(() => {
-          if (successMsg) successMsg.classList.add('hidden');
-          if (btnText) btnText.textContent = 'Kirim Pesan';
-          if (submitBtn) submitBtn.disabled = false;
-          form.reset();
-        }, 5000);
-      }, 800);
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitText) submitText.textContent = 'Send message';
+        if (statusEl) statusEl.classList.remove('hidden');
+        form.reset();
+      }, 450);
     });
-  });
+  }
 </script>

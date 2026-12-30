@@ -1,151 +1,47 @@
 ---
-import IconButton from '../ui/IconButton.astro';
-import InstagramIcon from '../icons/InstagramIcon.astro';
-import LinkedInIcon from '../icons/LinkedInIcon.astro';
-import GithubIcon from '../icons/GithubIcon.astro';
-import TwitterIcon from '../icons/TwitterIcon.astro';
-import WhatsAppIcon from '../icons/WhatsAppIcon.astro';
+import { SITE_META } from '../../data/portfolio';
 
-const shareUrl = encodeURIComponent('https://hisyamsantoso.my.id');
-const shareText = encodeURIComponent(
-  "Check out Hisyam Santoso's Web Developer Portfolio!"
-);
+const year = new Date().getFullYear();
 ---
 
-<footer class="bg-dark pt-24 pb-12">
-  <div class="container">
-    <div class="flex flex-wrap">
-      <div class="mb-12 w-full px-4 text-slate-300 md:w-1/3">
-        <h3 class="mb-4 text-2xl font-bold text-white">About</h3>
-        <p class="">hisyam.s901@gmail.com</p>
-        <p>Kuta Baru</p>
-        <p>Kec. Pasar Kemis</p>
-        <p>Kabupaten Tangerang</p>
-        <p>Banten</p>
-      </div>
-      <div class="mb-12 w-full px-4 text-slate-300 md:w-1/3">
-        <h3 class="mb-4 text-2xl font-bold text-white">Portfolio</h3>
-        <ul class="text-slate-300">
-          <li>
-            <a
-              href="#portfolio"
-              class="hover:text-primary mb-3 inline-block text-base"
-              >LibraFlow LMS (Project KP)</a
-            >
-          </li>
-          <li>
-            <a
-              href="#portfolio"
-              class="hover:text-primary mb-3 inline-block text-base"
-              >Sistem Perpustakaan (PKM)</a
-            >
-          </li>
-          <li>
-            <a
-              href="#portfolio"
-              class="hover:text-primary mb-3 inline-block text-base"
-              >Astro Blog</a
-            >
-          </li>
-          <li>
-            <a
-              href="#portfolio"
-              class="hover:text-primary mb-3 inline-block text-base"
-              >Ticket Booking</a
-            >
-          </li>
-          <li>
-            <a
-              href="#portfolio"
-              class="hover:text-primary mb-3 inline-block text-base"
-              >Pricing Table</a
-            >
-          </li>
-          <li>
-            <a
-              href="#portfolio"
-              class="hover:text-primary mb-3 inline-block text-base"
-              >Landing Page Business</a
-            >
-          </li>
-        </ul>
-      </div>
-      <div class="mb-12 w-full px-4 text-slate-300 md:w-1/3">
-        <h3 class="mb-4 text-2xl font-bold text-white">Information</h3>
-        <ul class="text-slate-300">
-          <li>
-            <a
-              href="#home"
-              class="hover:text-primary mb-3 inline-block text-base">Home</a
-            >
-          </li>
-          <li>
-            <a
-              href="#about"
-              class="hover:text-primary mb-3 inline-block text-base">About me</a
-            >
-          </li>
-          <li>
-            <a
-              href="#skills"
-              class="hover:text-primary mb-3 inline-block text-base">Skills</a
-            >
-          </li>
-          <li>
-            <a
-              href="#portfolio"
-              class="hover:text-primary mb-3 inline-block text-base"
-              >Portfolio</a
-            >
-          </li>
-          <li>
-            <a
-              href="#contact"
-              class="hover:text-primary mb-3 inline-block text-base">Contact</a
-            >
-          </li>
-        </ul>
-      </div>
-    </div>
-    <div class="w-full border-t border-slate-800 pt-10">
-      <div class="mb-8 flex items-center justify-center gap-2 px-4">
-        <span class="inline-block text-sm font-semibold text-slate-400"
-          >Share to:</span
-        >
-        <div class="flex items-center">
-          <IconButton
-            href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
-            title="Share on LinkedIn"
-          >
-            <LinkedInIcon />
-          </IconButton>
-          <IconButton
-            href={`https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`}
-            title="Share on Twitter"
-          >
-            <TwitterIcon />
-          </IconButton>
-          <IconButton
-            href={`https://api.whatsapp.com/send?text=${shareText}%20${shareUrl}`}
-            title="Share on WhatsApp"
-          >
-            <WhatsAppIcon />
-          </IconButton>
-        </div>
-      </div>
-
-      <p class="mb-2 text-center text-sm font-medium text-slate-300">
-        Made with ❤️ by <a
-          href="https://instagram.com/hisyamsz_/"
-          target="_blank"
-          class="text-primary font-bold">Hisyam Santoso</a
-        >. inspired from <a
-          href="https://www.youtube.com/@sandhikagalihWPU"
-          target="_blank"
-          class="text-primary font-bold">WPU</a
-        >.
-      </p>
-      <p class="text-center text-sm font-medium text-slate-300">&copy; 2026</p>
+<footer class="border-t border-[#e2e6ec] bg-[#f8f9fa] py-8">
+  <div
+    class="page-shell flex flex-col items-start justify-between gap-4 px-4 text-[12.5px] text-[#64748b] sm:flex-row sm:items-center sm:px-6 lg:px-0"
+  >
+    <p class="m-0">
+      &copy; {year} {SITE_META.name}. Based in Indonesia, available for remote teams.
+    </p>
+    <div class="flex flex-wrap items-center gap-5">
+      <a
+        href={SITE_META.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-[#111629]"
+      >
+        GitHub
+      </a>
+      <a
+        href={SITE_META.linkedinUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-[#111629]"
+      >
+        LinkedIn
+      </a>
+      <a
+        href={SITE_META.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-[#111629]"
+      >
+        Instagram
+      </a>
+      <a
+        href={`mailto:${SITE_META.email}`}
+        class="transition-colors hover:text-[#111629]"
+      >
+        {SITE_META.email}
+      </a>
     </div>
   </div>
 </footer>

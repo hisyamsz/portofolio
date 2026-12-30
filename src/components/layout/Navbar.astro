@@ -1,135 +1,126 @@
 ---
-// Navbar.astro
+import { SITE_META } from '../../data/portfolio';
 ---
 
 <header
-  class="absolute top-0 left-0 z-50 flex w-full items-center bg-transparent"
+  id="top-nav"
+  class="site-nav sticky top-0 z-40 w-full border-b border-[#e2e6ec] bg-white/95 backdrop-blur-[4px]"
 >
-  <div class="container">
-    <div class="relative flex items-center justify-between">
-      <div class="px-4">
-        <a
-          href="#home"
-          class="text-dark block py-6 text-2xl font-extrabold hover:opacity-90 lg:text-3xl"
-          >Hisyam<span class="text-primary">.</span></a
-        >
-      </div>
-      <div class="flex items-center px-4">
-        <button
-          id="hamburger"
-          name="hamburger"
-          type="button"
-          aria-label="Toggle Menu"
-          aria-expanded="false"
-          class="absolute right-4 block lg:hidden"
-        >
-          <span
-            class="hamburger origin-top-left transition duration-300 ease-in-out"
-          ></span>
-          <span class="hamburger transition duration-300 ease-in-out"></span>
-          <span
-            class="hamburger origin-bottom-left transition duration-300 ease-in-out"
-          ></span>
-        </button>
-        <nav
-          id="nav-menu"
-          class="absolute top-full right-1 hidden w-full max-w-48 rounded-lg bg-white py-5 shadow-lg lg:static lg:block lg:max-w-full lg:rounded-none lg:bg-transparent lg:px-6 lg:py-0 lg:shadow-none"
-        >
-          <ul class="block lg:flex">
-            <li class="group">
-              <a
-                href="#home"
-                class="nav-link text-dark mx-8 flex py-2 text-base font-medium group-hover:text-amber-700 lg:text-lg"
-                >Home</a
-              >
-            </li>
-            <li class="group">
-              <a
-                href="#about"
-                class="nav-link text-dark mx-8 flex py-2 text-base font-medium group-hover:text-amber-700 lg:text-lg"
-                >About me</a
-              >
-            </li>
-            <li class="group">
-              <a
-                href="#skills"
-                class="nav-link text-dark mx-8 flex py-2 text-base font-medium group-hover:text-amber-700 lg:text-lg"
-                >Skills</a
-              >
-            </li>
-            <li class="group">
-              <a
-                href="#portfolio"
-                class="nav-link text-dark mx-8 flex py-2 text-base font-medium group-hover:text-amber-700 lg:text-lg"
-                >Portfolio</a
-              >
-            </li>
-            <li class="group">
-              <a
-                href="#contact"
-                class="nav-link text-dark mx-8 flex py-2 text-base font-medium group-hover:text-amber-700 lg:text-lg"
-                >Contact</a
-              >
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </div>
+  <div class="page-shell flex h-full items-center justify-between px-4 sm:px-6 lg:px-0">
+    <a
+      href="#home"
+      class="text-[14.5px] font-bold tracking-[0.01em] text-[#111629] transition-colors hover:text-[#2563eb]"
+    >
+      {SITE_META.name}
+    </a>
+
+    <nav aria-label="Primary" class="hidden items-center gap-7 md:flex">
+      <a
+        href="#work"
+        data-nav-target="work"
+        class="nav-section-link text-[13.5px] font-semibold text-[#111629] transition-colors hover:text-[#2563eb]"
+      >
+        Work
+      </a>
+      <a
+        href="#deliver"
+        data-nav-target="deliver"
+        class="nav-section-link text-[13.5px] font-medium text-[#525965] transition-colors hover:text-[#111629]"
+      >
+        How I help
+      </a>
+      <a
+        href="#experience"
+        data-nav-target="experience"
+        class="nav-section-link text-[13.5px] font-medium text-[#525965] transition-colors hover:text-[#111629]"
+      >
+        Experience
+      </a>
+      <a
+        href="#contact"
+        data-nav-target="contact"
+        class="nav-section-link text-[13.5px] font-medium text-[#525965] transition-colors hover:text-[#111629]"
+      >
+        Contact
+      </a>
+    </nav>
+
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      class="inline-flex h-8 w-8 items-center justify-center rounded-[7px] border border-[#e2e6ec] bg-white text-[#111629] md:hidden"
+    >
+      <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="hidden border-b border-[#e2e6ec] bg-white px-4 py-3 md:hidden"
+  >
+    <nav aria-label="Mobile" class="flex flex-col gap-2">
+      <a href="#work" class="mobile-nav-link rounded-md px-2 py-2 text-sm font-medium text-[#111629] hover:bg-[#f4f6f8]">Work</a>
+      <a href="#deliver" class="mobile-nav-link rounded-md px-2 py-2 text-sm font-medium text-[#525965] hover:bg-[#f4f6f8]">How I help</a>
+      <a href="#experience" class="mobile-nav-link rounded-md px-2 py-2 text-sm font-medium text-[#525965] hover:bg-[#f4f6f8]">Experience</a>
+      <a href="#contact" class="mobile-nav-link rounded-md px-2 py-2 text-sm font-medium text-[#525965] hover:bg-[#f4f6f8]">Contact</a>
+    </nav>
   </div>
 </header>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const hamburger = document.querySelector('#hamburger');
-    const navMenu = document.querySelector('#nav-menu');
-
-    if (hamburger && navMenu) {
-      hamburger.addEventListener('click', () => {
-        const isActive = hamburger.classList.toggle('hamburger-active');
-        navMenu.classList.toggle('hidden');
-        hamburger.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  if (toggleBtn && mobileMenu) {
+    toggleBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden');
+      toggleBtn.setAttribute('aria-expanded', String(!open));
+    });
+    mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        toggleBtn.setAttribute('aria-expanded', 'false');
       });
+    });
+  }
 
-      const navLinks = navMenu.querySelectorAll('.nav-link');
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-section-link'));
+  const sectionIds = ['work', 'deliver', 'experience', 'contact'];
+  const sections = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => Boolean(el));
+
+  if (navLinks.length && sections.length) {
+    const setActive = (activeId: string) => {
       navLinks.forEach((link) => {
-        link.addEventListener('click', () => {
-          hamburger.classList.remove('hamburger-active');
-          navMenu.classList.add('hidden');
-          hamburger.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
-
-    const handleScroll = () => {
-      const header = document.querySelector('header');
-      if (header) {
-        const fixedNav = header.offsetTop;
-        if (window.scrollY > fixedNav) {
-          header.classList.add('navbar-fixed');
-        } else {
-          header.classList.remove('navbar-fixed');
-        }
-      }
-
-      const navLinkEls = document.querySelectorAll('.nav-link');
-      const sectionEls = document.querySelectorAll('section');
-      let currentSection = 'home';
-
-      sectionEls.forEach((sectionEl) => {
-        if (window.scrollY >= sectionEl.offsetTop - 120) {
-          currentSection = sectionEl.id;
-        }
-      });
-
-      navLinkEls.forEach((navLinkEl) => {
-        navLinkEl.classList.remove('active');
-        if (navLinkEl.getAttribute('href')?.includes(currentSection)) {
-          navLinkEl.classList.add('active');
-        }
+        const isCurrent = link.dataset.navTarget === activeId;
+        link.classList.toggle('font-semibold', isCurrent);
+        link.classList.toggle('text-[#111629]', isCurrent);
+        link.classList.toggle('font-medium', !isCurrent);
+        link.classList.toggle('text-[#525965]', !isCurrent);
       });
     };
 
-    handleScroll();
-    window.addEventListener('scroll', handleScroll);
-  });
+    const updateFromScroll = () => {
+      if (window.scrollY < 180) {
+        setActive('work');
+        return;
+      }
+      const marker = window.scrollY + 140;
+      let current = 'work';
+      for (const sec of sections) {
+        if (sec.offsetTop <= marker) {
+          current = sec.id;
+        }
+      }
+      setActive(current);
+    };
+
+    updateFromScroll();
+    window.addEventListener('scroll', updateFromScroll, { passive: true });
+  }
 </script>
